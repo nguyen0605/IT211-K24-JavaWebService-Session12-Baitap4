@@ -1,0 +1,133 @@
+{
+  "info": {
+    "_postman_id": "bt4-student-api-collection",
+    "name": "BT4 - Student API (AOP + Exception Handler)",
+    "description": "Kiểm thử CRUD /api/students - Spring Boot bt4 (port 8083)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8083"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students"
+      },
+      "response": []
+    },
+    {
+      "name": "GET Student By ID - Success (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/1"
+      },
+      "response": []
+    },
+    {
+      "name": "GET Student By ID - Not Found (404 JSON)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/999"
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Student - Success (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV003\",\n  \"fullName\": \"Hoang Van D\",\n  \"major\": \"Software Engineering\",\n  \"gpa\": 3.6\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Student - Bad Request (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"\",\n  \"fullName\": \"Test\",\n  \"major\": \"IT\",\n  \"gpa\": 2.5\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Update Student - Success (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV001\",\n  \"fullName\": \"Nguyen Van A (Updated)\",\n  \"major\": \"IT\",\n  \"gpa\": 3.8\n}"
+        },
+        "url": "{{baseUrl}}/api/students/1"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Update Student - Not Found (404 JSON)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV999\",\n  \"fullName\": \"Unknown\",\n  \"major\": \"IT\",\n  \"gpa\": 2.0\n}"
+        },
+        "url": "{{baseUrl}}/api/students/999"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Student - Success (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/2"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Student - Not Found (404 JSON)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/999"
+      },
+      "response": []
+    }
+  ]
+}
